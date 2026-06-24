@@ -1,0 +1,205 @@
+OIL CRISIS PROJECT
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+#LOAD DATASET
+df = pd.read_csv("C:\\Oil proj2(mini)\\oil_crises.csv")
+
+print("Dataset Preview")
+print(df.head())
+Dataset Preview
+        state  ...                                         source
+0  California  ...  AAA State Gas Price Averages — March 19, 2026
+1  Washington  ...  AAA State Gas Price Averages — March 19, 2026
+2      Hawaii  ...  AAA State Gas Price Averages — March 19, 2026
+3      Oregon  ...  AAA State Gas Price Averages — March 19, 2026
+4      Nevada  ...  AAA State Gas Price Averages — March 19, 2026
+
+print("\nDataset Shape:", df.shape)
+Dataset Shape: (50, 9)
+
+#DATA PROCESSING
+print("\nMissing Values")
+print(df.isnull().sum())
+
+df.drop_duplicates(inplace=True)
+
+df.fillna(df.select_dtypes(include=np.number).mean(), inplace=True)
+
+print("\nCleaned Dataset Shape:", df.shape)
+Missing Values
+state                       0
+region                      0
+gas_price_mar19_2026        0
+gas_price_prewar_feb27      0
+gas_price_jan08_2026        0
+price_increase_since_war    0
+pct_increase_since_war      0
+price_vs_national_avg       0
+source                      0
+dtype: int64
+
+Cleaned Dataset Shape: (50, 9)
+
+#EXPLORATORY DATA ANALYSIS
+#HIGHEST GAS PRICE STATE
+highest = df.loc[df['gas_price_mar19_2026'].idxmax()]
+
+print("\nHighest Gas Price State")
+print(highest[['state','gas_price_mar19_2026']])
+Highest Gas Price State
+state                   California
+gas_price_mar19_2026          5.53
+Name: 0, dtype: object
+
+
+#LOWEST GAS PRICE STATE
+lowest = df.loc[df['gas_price_mar19_2026'].idxmin()]
+
+print("\nLowest Gas Price State")
+print(lowest[['state','gas_price_mar19_2026']])
+Lowest Gas Price State
+state                   Oklahoma
+gas_price_mar19_2026        3.24
+Name: 49, dtype: object
+
+#AVERAGE PRICE
+avg = df['gas_price_mar19_2026'].mean()
+
+print("\nAverage Gas Price:", round(avg,2))
+Average Gas Price: 3.84
+
+#HIGHEST CRISES IMPACT
+impact = df.loc[df['pct_increase_since_war'].idxmax()]
+
+print("\nHighest Crisis Impact")
+print(impact[['state','pct_increase_since_war']])
+Highest Crisis Impact
+state                     Kentucky
+pct_increase_since_war        31.0
+Name: 42, dtype: object
+
+#VISUALIZATION
+#CURRENT GAS PRICES
+plt.figure(figsize=(12,6))
+
+top10 = df.sort_values(by='gas_price_mar19_2026',ascending=False).head(10)
+
+sns.barplot(x='state',y='gas_price_mar19_2026',data=top10)
+
+plt.xticks(rotation=45)
+plt.title("Top 10 Gas Price States")
+plt.show()
+
+
+#CRISIS IMPACT
+plt.figure(figsize=(12,6))
+
+top10 = df.sort_values(by='pct_increase_since_war',ascending=False).head(10)
+
+sns.barplot(x='state', y='pct_increase_since_war',data=top10)
+
+plt.xticks(rotation=45)
+plt.title("Oil Crisis Impact")
+plt.show()
+
+
+#HEAD MAP
+plt.figure(figsize=(10,6))
+
+sns.heatmap(df.select_dtypes(include=np.number).corr(),annot=True,cmap='coolwarm')
+
+plt.title("Correlation Heatmap")
+plt.show()
+
+
+
+#MACHINE LEARNING PREDICION
+#Encoding
+encoder = LabelEncoder()
+
+df['state'] = encoder.fit_transform(df['state'])
+df['region'] = encoder.fit_transform(df['region'])
+#Features
+X = df[
+['state','region','gas_price_prewar_feb27','gas_price_jan08_2026','price_increase_since_war',
+'pct_increase_since_war','price_vs_national_avg']]
+y = df['gas_price_mar19_2026']
+
+#Split Data
+X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.2,random_state=42)
+
+#Train Model
+model = RandomForestRegressor(n_estimators=200,random_state=42)
+model.fit(X_train,y_train)
+
+#Prediction
+y_pred = model.predict(X_test)
+
+#Evaluation
+mae = mean_absolute_error(y_test,y_pred)
+
+mse = mean_squared_error(y_test,y_pred)
+
+rmse = np.sqrt(mse)
+
+r2 = r2_score(y_test,y_pred)
+
+print("\nModel Evaluation")
+
+print("MAE :",mae)
+
+print("MSE :",mse)
+
+print("RMSE :",rmse)
+
+print("R2 Score :",r2)
+
+#Future Price Prediction
+sample = X.iloc[[0]]
+
+future_price = model.predict(sample)
+
+print("\nPredicted Future Gas Price")
+
+print(round(future_price[0],2))
+Model Evaluation
+MAE : 0.04815499999999897
+MSE : 0.004861763249999699
+RMSE : 0.0697263454513407
+R2 Score : 0.9428303612375243
+
+Predicted Future Gas Price
+5.32
+
+#Final Report
+print("\n========== OIL CRISIS REPORT ==========")
+
+print("Highest Gas Price State:",
+      highest['state'])
+
+print("Lowest Gas Price State:",
+      lowest['state'])
+
+print("Average Gas Price:",
+      round(avg,2))
+
+print("Highest Crisis Impact State:",
+      impact['state'])
+
+print("Model R2 Score:",
+      round(r2,2))
+MY FINAL OUTPUT:
+========== OIL CRISIS REPORT ==========
+Highest Gas Price State: California
+Lowest Gas Price State: Oklahoma
+Average Gas Price: 3.84
+Highest Crisis Impact State: Kentucky
+Model R2 Score: 0.94
