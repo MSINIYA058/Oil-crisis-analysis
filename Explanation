@@ -1,0 +1,175 @@
+OIL CRISIS IMPACT ANALYSIS AND PRICE PREDICTION USING MACHINE LEARNING
+1. Introduction
+The oil crisis is one of the major economic events that affects fuel prices, transportation costs, industrial production, and overall economic stability. Sudden increases in crude oil prices can significantly impact consumers and businesses. This project aims to analyze the impact of an oil crisis on gas prices across different states and predict future gas prices using Machine Learning techniques.
+The system performs data collection, preprocessing, exploratory analysis, visualization, and prediction of gas prices. It helps identify the states most affected by the crisis and provides insights into future fuel price trends.
+
+2. Objectives
+making Primary Objectives
+    • Analyze the impact of the oil crisis on gas prices.
+    • Identify states with the highest and lowest gas prices.
+    • Measure the percentage increase in gas prices due to the crisis.
+    • Visualize state-wise and regional price variations.
+    • Predict future gas prices using Machine Learning.
+    • Generate analytical reports for decision.
+
+3. System Requirements
+Hardware Requirements
+    • Processor: Intel Core i3 or above
+    • RAM: 4 GB minimum
+    • Storage: 20 GB free disk space
+Software Requirements
+    • Operating System: Windows 10/11
+    • Programming Language: Python 3.x
+    • IDE: PyCharm
+    • Libraries:
+        ◦ Pandas
+        ◦ NumPy
+        ◦ Matplotlib
+        ◦ Seaborn
+        ◦ Scikit-Learn
+
+4. Dataset Description
+The dataset contains gas price information collected from various states.
+pct_increase_since_war	Percentage increase
+price_vs_national_avg	Difference from national average
+source	Data source information
+Dataset Size:
+    • Records: 50
+    • Attributes: 9
+
+5. System Modules
+Module 1: Data Collection Module
+Purpose
+Collect gas price information from available datasets.
+Input
+CSV Dataset
+Output
+Structured DataFrame
+
+Module 2: Data Preprocessing Module
+Purpose
+Prepare the dataset for analysis.
+Functions
+    • Check missing values
+    • Remove duplicate records
+    • Handle null values
+    • Data cleaning
+Output
+Cleaned dataset
+
+Module 3: Exploratory Data Analysis Module
+Purpose
+Analyze gas price trends and crisis effects.
+Functions
+    • Highest gas price state identification
+    • Lowest gas price state identification
+    • Average gas price calculation
+    • Crisis impact measurement
+Output
+Statistical insights and summaries.
+
+Module 4: Visualization Module
+Purpose
+Visualize trends and crisis impacts.
+Graphs Generated
+    1. Top 10 Gas Price States
+    2. Oil Crisis Impact Chart
+    3. Correlation Heatmap
+Benefits
+    • Easy understanding of trends
+    • Comparative analysis
+    • Pattern identification
+
+Module 5: Machine Learning Prediction Module
+Purpose
+Predict gas prices using historical data.
+Algorithm Used
+Random Forest Regressor
+Input Features
+    • State
+    • Region
+    • Pre-war Gas Price
+    • Historical Gas Price
+    • Price Increase Since War
+    • Percentage Increase
+    • Price Difference from National Average
+Target Variable
+Current Gas Price
+Output
+Predicted gas prices
+
+Module 6: Evaluation Module
+Purpose
+Evaluate prediction performance.
+Metrics Used
+    • Mean Absolute Error (MAE)
+    • Mean Squared Error (MSE)
+    • Root Mean Squared Error (RMSE)
+    • R² Score
+Results
+MAE = 0.048
+MSE = 0.0048
+RMSE = 0.069
+R² Score = 0.94
+The model achieved approximately 94% prediction accuracy.
+
+Module 7: Report Generation Module
+Purpose
+Generate final analytical reports.
+Output
+    • Highest Price State
+    • Lowest Price State
+    • Average Gas Price
+    • Highest Crisis Impact State
+    • Model Accuracy
+
+6. System Architecture
+Data Collection
+↓
+Data Preprocessing
+↓
+Exploratory Data Analysis
+↓
+Visualization
+↓
+Feature Engineering
+↓
+Machine Learning Model
+↓
+Prediction
+↓
+Performance Evaluation
+↓
+Final Report Generation
+
+7. Results
+Highest Gas Price State
+California
+Gas Price = 5.53
+Lowest Gas Price State
+Oklahoma
+Gas Price = 3.24
+Average Gas Price
+3.84
+Highest Crisis Impact State
+Kentucky
+Percentage Increase = 31%
+Prediction Accuracy
+R² Score = 0.94
+The results indicate that California experienced the highest gas prices during the oil crisis, while Oklahoma maintained the lowest gas prices. Kentucky showed the highest impact from the crisis. The Random Forest model successfully predicted gas prices with high accuracy.
+
+8. Advantages
+    • Accurate gas price prediction
+    • Automated analysis process
+    • Easy visualization of crisis impacts
+    • Supports decision making
+    • Scalable for larger datasets
+
+9. Future Enhancements
+    • Integration with live oil price APIs
+    • Real-time dashboard development
+    • Deep Learning models such as LSTM
+    • Forecasting future oil crisis scenarios
+
+10. Conclusion
+The Oil Crisis Impact Analysis and Price Prediction System successfully analyzed gas price variations across states and identified the effects of the oil crisis. The project provides valuable insights into fuel price fluctuations and can assist governments, researchers, and policymakers in understanding and managing the impact of oil crises.
